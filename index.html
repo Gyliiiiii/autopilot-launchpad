@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autopilot Launchpad</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin:0; font-family: Inter, -apple-system, sans-serif; background: #0b1020; color:#e6ecff; }
+    .wrap { max-width: 760px; margin: 64px auto; padding: 24px; }
+    .card { background: linear-gradient(135deg,#111936,#1a2452); border:1px solid #2c3a75; border-radius:18px; padding:28px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+    h1 { margin:0 0 12px; font-size: 34px; }
+    p { line-height: 1.7; color:#c9d4ff; }
+    .badge { display:inline-block; padding: 6px 10px; border-radius: 999px; border:1px solid #4a63d8; color:#a9b8ff; font-size:12px; }
+    .grid { margin-top:18px; display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .item { background:#0f1634; border:1px solid #27346f; border-radius: 12px; padding:14px; }
+    .item h3 { margin:0 0 6px; font-size:16px; }
+    #quote { margin-top:18px; font-weight: 600; color:#b7f5d5; }
+    button { margin-top:12px; background:#4f6cff; color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <span class="badge">AI 合伙人实验 v1</span>
+      <h1>Autopilot Launchpad</h1>
+      <p>这是一个由 AI 自动搭建、部署并持续运营的最小演示站点。目标不是炫技，而是验证完整闭环：构建 → 部署 → 自动更新 → 定时汇报。</p>
+      <div class="grid">
+        <article class="item"><h3>自动部署</h3><p>每次推送到 main 自动发布到 GitHub Pages。</p></article>
+        <article class="item"><h3>自动内容</h3><p>每日自动生成一句“今日行动建议”。</p></article>
+        <article class="item"><h3>定时任务</h3><p>通过 OpenClaw cron 按时触发并回传进度。</p></article>
+      </div>
+      <div id="quote">今日建议：先做最小可跑通版本，再谈规模化。</div>
+      <button onclick="rotate()">换一句</button>
+    </section>
+  </main>
+  <script>
+    const quotes = [
+      '先跑通闭环，再优化细节。',
+      '可控风险下的快速实验，胜过完美但停滞。',
+      '把重复操作交给系统，把判断留给人。',
+      '先拿到第一个真实用户反馈。',
+      '增长来自持续迭代，不来自一次性冲刺。'
+    ];
+    function rotate(){
+      const i = Math.floor(Math.random() * quotes.length);
+      document.getElementById('quote').textContent = `今日建议：${quotes[i]}`;
+    }
+  </script>
+</body>
+</html>
